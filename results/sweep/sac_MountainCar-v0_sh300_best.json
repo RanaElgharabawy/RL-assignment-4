@@ -1,0 +1,15 @@
+{
+  "run_name": "sac_MountainCar-v0_g0.9_lr0.0001_s0_sh300",
+  "algo": "sac",
+  "env": "MountainCar-v0",
+  "gamma": 0.9,
+  "lr": 0.0001,
+  "steps": 200000,
+  "seed": 0,
+  "shaping": 300.0,
+  "episodes": 1009,
+  "best_avg_reward_100": -180.74,
+  "final_avg_reward_100": -200.0,
+  "train_time_sec": 497.9176948070526,
+  "tied_runs": 1
+}

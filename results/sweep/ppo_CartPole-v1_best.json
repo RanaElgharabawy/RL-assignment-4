@@ -1,0 +1,15 @@
+{
+  "run_name": "ppo_CartPole-v1_g0.7_lr0.001_s0",
+  "algo": "ppo",
+  "env": "CartPole-v1",
+  "gamma": 0.7,
+  "lr": 0.001,
+  "steps": 100000,
+  "seed": 0,
+  "shaping": 0.0,
+  "episodes": 527,
+  "best_avg_reward_100": 340.44,
+  "final_avg_reward_100": 338.94,
+  "train_time_sec": 152.70039105415344,
+  "tied_runs": 1
+}

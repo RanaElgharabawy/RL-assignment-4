@@ -4,3 +4,4 @@ torch
 gymnasium[classic-control]
 wandb
 moviepy
+wandb-workspaces

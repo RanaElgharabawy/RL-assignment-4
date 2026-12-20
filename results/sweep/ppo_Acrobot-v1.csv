@@ -1,0 +1,13 @@
+run_name,algo,env,gamma,lr,steps,seed,shaping,episodes,best_avg_reward_100,final_avg_reward_100,train_time_sec,in_grid
+ppo_Acrobot-v1_g0.5_lr0.001_s0,ppo,Acrobot-v1,0.5,0.001,100000,0,0.0,214,-426.26,-492.6,152.5093288421631,True
+ppo_Acrobot-v1_g0.5_lr0.0001_s0,ppo,Acrobot-v1,0.5,0.0001,100000,0,0.0,501,-141.68,-155.65,153.9264452457428,True
+ppo_Acrobot-v1_g0.5_lr1e-05_s0,ppo,Acrobot-v1,0.5,1e-05,100000,0,0.0,212,-455.08,-455.08,153.56727480888367,True
+ppo_Acrobot-v1_g0.7_lr0.001_s0,ppo,Acrobot-v1,0.7,0.001,100000,0,0.0,216,-415.72,-420.07,166.0220081806183,True
+ppo_Acrobot-v1_g0.7_lr0.0001_s0,ppo,Acrobot-v1,0.7,0.0001,100000,0,0.0,906,-89.29,-97.33,162.5724630355835,True
+ppo_Acrobot-v1_g0.7_lr1e-05_s0,ppo,Acrobot-v1,0.7,1e-05,100000,0,0.0,215,-434.78,-434.78,144.29742097854614,True
+ppo_Acrobot-v1_g0.9_lr0.001_s0,ppo,Acrobot-v1,0.9,0.001,100000,0,0.0,734,-114.27,-120.38,123.97089076042175,True
+ppo_Acrobot-v1_g0.9_lr0.0001_s0,ppo,Acrobot-v1,0.9,0.0001,100000,0,0.0,798,-98.21,-112.67,129.715749502182,True
+ppo_Acrobot-v1_g0.9_lr1e-05_s0,ppo,Acrobot-v1,0.9,1e-05,100000,0,0.0,366,-175.27,-175.43,128.49533677101135,True
+ppo_Acrobot-v1_g0.99_lr0.001_s0,ppo,Acrobot-v1,0.99,0.001,100000,0,0.0,918,-82.39,-88.89,127.60836434364319,False
+ppo_Acrobot-v1_g0.99_lr0.0001_s0,ppo,Acrobot-v1,0.99,0.0001,100000,0,0.0,1028,-80.95,-85.61,130.86101746559143,False
+ppo_Acrobot-v1_g0.99_lr1e-05_s0,ppo,Acrobot-v1,0.99,1e-05,100000,0,0.0,460,-140.64,-142.83,131.3376591205597,False

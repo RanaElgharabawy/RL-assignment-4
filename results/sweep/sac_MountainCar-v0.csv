@@ -1,0 +1,13 @@
+run_name,algo,env,gamma,lr,steps,seed,shaping,episodes,best_avg_reward_100,final_avg_reward_100,train_time_sec,in_grid
+sac_MountainCar-v0_g0.5_lr0.001_s0,sac,MountainCar-v0,0.5,0.001,200000,0,0.0,1000,-200.0,-200.0,576.139552116394,True
+sac_MountainCar-v0_g0.5_lr0.0001_s0,sac,MountainCar-v0,0.5,0.0001,200000,0,0.0,1000,-200.0,-200.0,479.6422805786133,True
+sac_MountainCar-v0_g0.5_lr1e-05_s0,sac,MountainCar-v0,0.5,1e-05,200000,0,0.0,1000,-200.0,-200.0,478.74992990493774,True
+sac_MountainCar-v0_g0.7_lr0.001_s0,sac,MountainCar-v0,0.7,0.001,200000,0,0.0,1000,-200.0,-200.0,498.4571554660797,True
+sac_MountainCar-v0_g0.7_lr0.0001_s0,sac,MountainCar-v0,0.7,0.0001,200000,0,0.0,1000,-200.0,-200.0,538.6705551147461,True
+sac_MountainCar-v0_g0.7_lr1e-05_s0,sac,MountainCar-v0,0.7,1e-05,200000,0,0.0,1000,-200.0,-200.0,605.7787401676178,True
+sac_MountainCar-v0_g0.9_lr0.001_s0,sac,MountainCar-v0,0.9,0.001,200000,0,0.0,1000,-200.0,-200.0,632.294191122055,True
+sac_MountainCar-v0_g0.9_lr0.0001_s0,sac,MountainCar-v0,0.9,0.0001,200000,0,0.0,1000,-200.0,-200.0,560.0407721996307,True
+sac_MountainCar-v0_g0.9_lr1e-05_s0,sac,MountainCar-v0,0.9,1e-05,200000,0,0.0,1000,-200.0,-200.0,509.38372683525085,True
+sac_MountainCar-v0_g0.99_lr0.001_s0,sac,MountainCar-v0,0.99,0.001,200000,0,0.0,1000,-200.0,-200.0,464.7508783340454,False
+sac_MountainCar-v0_g0.99_lr0.0001_s0,sac,MountainCar-v0,0.99,0.0001,200000,0,0.0,1000,-200.0,-200.0,435.84243297576904,False
+sac_MountainCar-v0_g0.99_lr1e-05_s0,sac,MountainCar-v0,0.99,1e-05,200000,0,0.0,1000,-200.0,-200.0,434.59065413475037,False

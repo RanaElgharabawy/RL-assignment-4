@@ -1,3 +1,6 @@
+import os
+import time
+
 import torch
 
 
@@ -41,13 +44,25 @@ class BaseAgent:
         return action.item()
 
     def save(self, path):
-        """Saves network weights and sizes (for testing, not for resuming training)."""
+        """Saves network weights and sizes (for testing, not for resuming training).
+
+        Writes a temporary file and then swaps it in. On Windows an antivirus scan or the
+        search indexer can briefly hold the old file open, so the swap is retried.
+        """
+        tmp = f"{path}.tmp"
         torch.save({
             "state_dim": int(self.state_dim),
             "action_dim": int(self.action_dim),
             "hidden": self.hidden,
             "nets": {name: net.state_dict() for name, net in self.nets.items()},
-        }, path)
+        }, tmp)
+        for attempt in range(20):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                time.sleep(0.25 * (attempt + 1))
+        os.replace(tmp, path)   # last try: let the error surface
 
     @classmethod
     def from_checkpoint(cls, path, **kwargs):

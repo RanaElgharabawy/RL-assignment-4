@@ -1,8 +1,11 @@
 """Tests the best run of each model: python -m src.test --env Acrobot-v1 --video 3
 
-Run src.sweep first: it records which run was the best.
+Run src.sweep first: it records which run was the best. For the MountainCar sweep trained
+with reward shaping, pass the same --shaping value to find it; the test itself always runs
+on the unmodified environment with the real reward.
 """
 import argparse
+import csv
 import json
 import os
 
@@ -11,15 +14,30 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import torch
 import wandb
 
 from src.agents import AGENTS
+from src.sweep import sweep_name
 from src.train import ENVS
 
 
-def test(env_name, algo, episodes, video, project, run_name=None):
+def best_reference_run(algo, env_name, shaping):
+    """Name of the best reference run (outside the required grid) of a sweep."""
+    with open(f"results/sweep/{sweep_name(algo, env_name, shaping)}.csv") as f:
+        rows = [r for r in csv.DictReader(f) if r["in_grid"] == "False"]
+    if not rows:
+        raise SystemExit("this sweep has no reference runs (see --extra-gammas)")
+    return max(rows, key=lambda r: float(r["best_avg_reward_100"]))["run_name"]
+
+
+def test(env_name, algo, episodes, video, project, run_name=None, shaping=0.0,
+         reference=False):
+    torch.set_num_threads(1)
+    if reference:
+        run_name = best_reference_run(algo, env_name, shaping)
     if run_name is None:
-        best_path = f"results/sweep/{algo}_{env_name}_best.json"
+        best_path = f"results/sweep/{sweep_name(algo, env_name, shaping)}_best.json"
         if not os.path.exists(best_path):
             raise SystemExit(f"{best_path} not found: run src.sweep first or pass --run-name")
         with open(best_path) as f:
@@ -90,12 +108,17 @@ def main():
                    help="record the first N test episodes to videos/ (0 = no video)")
     p.add_argument("--run-name", default=None,
                    help="test this run instead of the sweep's best (needs one --algos)")
+    p.add_argument("--reference", action="store_true",
+                   help="test the best reference run (gamma 0.99) instead of the grid's best")
+    p.add_argument("--shaping", type=float, default=0.0,
+                   help="MountainCar: test the best run of the sweep with this shaping")
     p.add_argument("--project", default="rl-assignment-4")
     args = p.parse_args()
     if args.run_name and len(args.algos) != 1:
         raise SystemExit("--run-name needs exactly one model in --algos")
     for algo in args.algos:
-        test(args.env, algo, args.episodes, args.video, args.project, args.run_name)
+        test(args.env, algo, args.episodes, args.video, args.project, args.run_name,
+             args.shaping, args.reference)
 
 
 if __name__ == "__main__":

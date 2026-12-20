@@ -1,0 +1,15 @@
+{
+  "run_name": "a2c_Acrobot-v1_g0.9_lr0.0001_s0",
+  "algo": "a2c",
+  "env": "Acrobot-v1",
+  "gamma": 0.9,
+  "lr": 0.0001,
+  "steps": 100000,
+  "seed": 0,
+  "shaping": 0.0,
+  "episodes": 903,
+  "best_avg_reward_100": -86.82,
+  "final_avg_reward_100": -88.85,
+  "train_time_sec": 95.17404699325562,
+  "tied_runs": 1
+}

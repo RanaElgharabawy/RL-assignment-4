@@ -1,0 +1,15 @@
+{
+  "run_name": "a2c_MountainCar-v0_g0.5_lr0.001_s0",
+  "algo": "a2c",
+  "env": "MountainCar-v0",
+  "gamma": 0.5,
+  "lr": 0.001,
+  "steps": 200000,
+  "seed": 0,
+  "shaping": 0.0,
+  "episodes": 1000,
+  "best_avg_reward_100": -200.0,
+  "final_avg_reward_100": -200.0,
+  "train_time_sec": 154.15114545822144,
+  "tied_runs": 9
+}

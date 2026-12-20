@@ -1,0 +1,13 @@
+run_name,algo,env,gamma,lr,steps,seed,shaping,episodes,best_avg_reward_100,final_avg_reward_100,train_time_sec,in_grid
+sac_CartPole-v1_g0.5_lr0.001_s0,sac,CartPole-v1,0.5,0.001,100000,0,0.0,1065,240.35,191.39,290.9873707294464,True
+sac_CartPole-v1_g0.5_lr0.0001_s0,sac,CartPole-v1,0.5,0.0001,100000,0,0.0,1080,263.43,261.67,293.69499039649963,True
+sac_CartPole-v1_g0.5_lr1e-05_s0,sac,CartPole-v1,0.5,1e-05,100000,0,0.0,4124,173.79,173.79,251.9980912208557,True
+sac_CartPole-v1_g0.7_lr0.001_s0,sac,CartPole-v1,0.7,0.001,100000,0,0.0,686,268.53,228.75,242.94885754585266,True
+sac_CartPole-v1_g0.7_lr0.0001_s0,sac,CartPole-v1,0.7,0.0001,100000,0,0.0,767,279.74,273.12,235.61223530769348,True
+sac_CartPole-v1_g0.7_lr1e-05_s0,sac,CartPole-v1,0.7,1e-05,100000,0,0.0,4390,153.56,153.56,246.0716450214386,True
+sac_CartPole-v1_g0.9_lr0.001_s0,sac,CartPole-v1,0.9,0.001,100000,0,0.0,667,251.97,185.27,244.72326922416687,True
+sac_CartPole-v1_g0.9_lr0.0001_s0,sac,CartPole-v1,0.9,0.0001,100000,0,0.0,703,349.88,348.8,237.61221647262573,True
+sac_CartPole-v1_g0.9_lr1e-05_s0,sac,CartPole-v1,0.9,1e-05,100000,0,0.0,4992,117.39,101.94,249.35722017288208,True
+sac_CartPole-v1_g0.99_lr0.001_s0,sac,CartPole-v1,0.99,0.001,100000,0,0.0,612,310.28,310.28,257.4868836402893,False
+sac_CartPole-v1_g0.99_lr0.0001_s0,sac,CartPole-v1,0.99,0.0001,100000,0,0.0,792,260.07,238.08,289.171772480011,False
+sac_CartPole-v1_g0.99_lr1e-05_s0,sac,CartPole-v1,0.99,1e-05,100000,0,0.0,5470,48.55,37.69,291.8428409099579,False

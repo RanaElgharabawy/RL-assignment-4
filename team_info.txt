@@ -1,0 +1,11 @@
+CMPS458 Reinforcement Learning, Fall 2026
+Assignment 4: A2C, PPO and SAC with hyperparameter tuning
+
+Team members:
+  Rana Ahmed Mohamed Samir Elgharabawy    1230031
+  Omar Ahmed Reda                         1220130
+
+GitHub repository: https://github.com/RanaElgharabawy/RL-assignment-4
+W&B project:       https://forge.coreweave.com/wandb/omarreda-cairo-university/rl-assignment-4
+W&B report:        https://forge.coreweave.com/wandb/omarreda-cairo-university/rl-assignment-4/reports/Assignment-4:-A2C,-PPO-and-SAC-with-hyperparameter-tuning--VmlldzoxODQ2MzAzMg==
+Report:            report/RL_Assignment4_Report.pdf (in the repository)

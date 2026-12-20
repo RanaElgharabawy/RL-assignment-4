@@ -1,4 +1,7 @@
-"""Trains one agent: python -m src.train --env CartPole-v1 --algo ppo --gamma 0.9 --lr 1e-3"""
+"""Trains one agent: python -m src.train --env CartPole-v1 --algo ppo --gamma 0.9 --lr 1e-3
+
+MountainCar with reward shaping: add --shaping 300 (training only; see train()).
+"""
 import argparse
 import json
 import os
@@ -20,12 +23,15 @@ def add_common_args(p):
     p.add_argument("--steps", type=int, default=100_000, help="environment steps per run")
     p.add_argument("--sac-train-freq", type=int, default=4,
                    help="SAC only: environment steps per update")
+    p.add_argument("--shaping", type=float, default=0.0,
+                   help="MountainCar only: velocity reward-shaping scale (0 = off)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--project", default="rl-assignment-4")
 
 
-def make_run_name(algo, env, gamma, lr, seed):
-    return f"{algo}_{env}_g{gamma:g}_lr{lr:g}_s{seed}"
+def make_run_name(algo, env, gamma, lr, seed, shaping=0.0):
+    name = f"{algo}_{env}_g{gamma:g}_lr{lr:g}_s{seed}"
+    return name + (f"_sh{shaping:g}" if shaping else "")
 
 
 def set_seed(seed):
@@ -34,12 +40,16 @@ def set_seed(seed):
     torch.manual_seed(seed)
 
 
-def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project):
+def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project, shaping=0.0):
     """Runs one training and returns its summary, also saved to results/train/."""
+    if shaping and env_name != "MountainCar-v0":
+        raise SystemExit("--shaping is only defined for MountainCar-v0")
+    # The networks are tiny: one thread is faster, and lets several runs share the CPU.
+    torch.set_num_threads(1)
     set_seed(seed)
-    run_name = make_run_name(algo, env_name, gamma, lr, seed)
+    run_name = make_run_name(algo, env_name, gamma, lr, seed, shaping)
     config = {"env": env_name, "algo": algo, "gamma": gamma, "lr": lr,
-              "steps": steps, "seed": seed}
+              "steps": steps, "seed": seed, "shaping": shaping}
     extra = {}
     if algo == "sac":
         config["train_freq"] = extra["train_freq"] = sac_train_freq
@@ -52,7 +62,7 @@ def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project):
 
     with wandb.init(project=project, name=run_name, group=env_name, job_type="train",
                     config=config) as run:
-        rewards, losses = [], []
+        rewards, lengths, end_steps, losses = [], [], [], []
         best_avg = -float("inf")
         episode_reward, episode_length = 0.0, 0
         start_time = time.time()
@@ -61,7 +71,14 @@ def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project):
         for step in range(1, steps + 1):
             action = agent.select_action(state)
             next_state, reward, terminated, truncated, _ = env.step(action)
-            agent.store(state, action, reward, next_state, terminated, truncated)
+            # Potential-based shaping, phi(s) = shaping * |velocity| (same as Assignment 3):
+            # rewards building speed without changing which policy is optimal. Only the
+            # agent sees it; every logged and reported reward is the real one.
+            train_reward = reward
+            if shaping:
+                next_phi = 0.0 if terminated else abs(next_state[1])
+                train_reward += shaping * (gamma * next_phi - abs(state[1]))
+            agent.store(state, action, train_reward, next_state, terminated, truncated)
             metrics = agent.learn()
             if metrics is not None:
                 losses.append(metrics)
@@ -73,6 +90,8 @@ def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project):
                 continue
 
             rewards.append(episode_reward)
+            lengths.append(episode_length)
+            end_steps.append(step)
             avg100 = float(np.mean(rewards[-100:]))
             if len(rewards) >= 100 and avg100 > best_avg:
                 best_avg = avg100
@@ -110,7 +129,9 @@ def train(env_name, algo, gamma, lr, steps, sac_train_freq, seed, project):
         run.summary.update(summary)
 
     with open(f"results/train/{run_name}.json", "w") as f:
-        json.dump(summary, f, indent=2)
+        # The per-episode curves are kept so the report charts can be redrawn offline.
+        json.dump({**summary, "episode_rewards": rewards, "episode_lengths": lengths,
+                   "episode_end_steps": end_steps}, f)
     print(f"[{run_name}] best avg100 {best_avg:.1f}, final avg100 {final_avg:.1f}, "
           f"{train_time:.0f}s", flush=True)
     return summary
@@ -125,7 +146,7 @@ def main():
     add_common_args(p)
     args = p.parse_args()
     train(args.env, args.algo, args.gamma, args.lr,
-          args.steps, args.sac_train_freq, args.seed, args.project)
+          args.steps, args.sac_train_freq, args.seed, args.project, args.shaping)
 
 
 if __name__ == "__main__":

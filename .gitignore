@@ -224,3 +224,11 @@ __marimo__/
 
 # wandb
 wandb/
+# local sweep logs
+logs/
+
+# Only the best checkpoint of each run is committed (the one tested); final
+# checkpoints are not used by any script and can be recreated with run_all.sh.
+models/*
+!models/*_best.pt
+*.tmp

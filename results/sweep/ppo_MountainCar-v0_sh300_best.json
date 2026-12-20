@@ -1,0 +1,15 @@
+{
+  "run_name": "ppo_MountainCar-v0_g0.5_lr0.001_s0_sh300",
+  "algo": "ppo",
+  "env": "MountainCar-v0",
+  "gamma": 0.5,
+  "lr": 0.001,
+  "steps": 200000,
+  "seed": 0,
+  "shaping": 300.0,
+  "episodes": 1000,
+  "best_avg_reward_100": -200.0,
+  "final_avg_reward_100": -200.0,
+  "train_time_sec": 244.62929844856262,
+  "tied_runs": 9
+}

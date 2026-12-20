@@ -1,0 +1,15 @@
+{
+  "run_name": "ppo_Acrobot-v1_g0.7_lr0.0001_s0",
+  "algo": "ppo",
+  "env": "Acrobot-v1",
+  "gamma": 0.7,
+  "lr": 0.0001,
+  "steps": 100000,
+  "seed": 0,
+  "shaping": 0.0,
+  "episodes": 906,
+  "best_avg_reward_100": -89.29,
+  "final_avg_reward_100": -97.33,
+  "train_time_sec": 162.5724630355835,
+  "tied_runs": 1
+}
