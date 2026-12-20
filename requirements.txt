@@ -1,0 +1,6 @@
+numpy
+matplotlib
+torch
+gymnasium[classic-control]
+wandb
+moviepy

@@ -1,0 +1,10 @@
+{
+  "env": "CartPole-v1",
+  "algo": "ddqn",
+  "episodes": 100,
+  "duration_mean": 456.51,
+  "duration_std": 138.29009328220155,
+  "duration_min": 14,
+  "duration_max": 500,
+  "reward_mean": 456.51
+}
